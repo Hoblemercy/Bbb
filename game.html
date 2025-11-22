@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard | AnonConnect</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+  /* ========================
+        VARIABLES
+======================== */
+:root {
+  --bg-dark: #0a021f;
+  --bg-gradient: linear-gradient(135deg, #07041a, #12082e);
+  --bg-glass: rgba(255, 255, 255, 0.05);
+  --accent: #ff6fd8;
+  --accent2: #ffd86f;
+  --text-light: #ffffff;
+  --shadow-glow: 0 0 20px rgba(255,111,216,0.5);
+  --radius: 15px;
+  --transition: 0.3s ease;
+}
+
+/* ========================
+        GLOBAL
+======================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html {
+  font-family: 'Poppins', sans-serif;
+  height: 100%;
+  width: 100%;
+  background: var(--bg-gradient);
+  color: var(--text-light);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ========================
+      DASHBOARD CONTAINER
+======================== */
+.dashboard-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  width: 90%;
+  max-width: 1200px;
+  gap: 2rem;
+}
+
+/* ========================
+       HEADER / WELCOME
+======================== */
+.dashboard-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,100% { box-shadow: 0 0 5px var(--accent); }
+  50% { box-shadow: 0 0 20px var(--accent2); }
+}
+
+.username {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-shadow: var(--shadow-glow);
+}
+
+.animated-text {
+  font-size: 1.1rem;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s infinite linear;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200px; }
+  100% { background-position: 200px; }
+}
+
+/* ========================
+      MODE SELECTION
+======================== */
+.mode-selection {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn {
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: bold;
+  transition: all var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-primary { background: var(--accent); color: black; }
+.btn-secondary { background: var(--accent2); color: black; }
+
+.btn-primary:hover, .btn-secondary:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-glow);
+}
+
+/* ========================
+        MODALS
+======================== */
+/* Overlay */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(6px);
+  z-index: 999;
+}
+
+/* Centered Modal */
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 92%;
+  max-width: 420px;
+  background: rgba(255,255,255,0.07);
+  backdrop-filter: blur(18px);
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(255, 185, 111, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  animation: fadeIn 0.25s ease;
+  z-index: 1000;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translate(-50%, -48%); }
+  to   { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+.hidden { display: none !important; }
+
+/* Close Button */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255,255,255,0.15);
+  border: none;
+  outline: none;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 1.1rem;
+  box-shadow: 0 0 10px rgba(255,185,111,0.4);
+  transition: 0.2s ease;
+}
+
+.close-btn:hover {
+  background: rgba(255,255,255,0.25);
+  transform: scale(1.07);
+}
+
+/* Titles */
+.modal-title {
+  margin-top: 0.5rem;
+  text-align: center;
+  font-size: 1.5rem;
+  color: var(--accent);
+}
+
+.modal-sub {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* Input Wrapper */
+.input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 0.9rem 2.8rem 0.9rem 1rem;
+  border-radius: 12px;
+  border: none;
+  background: rgba(255,255,255,0.12);
+  color: white;
+  font-size:16px;
+  outline: none;
+}
+
+/* Copy Icon */
+.copy-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.1rem;
+  color: var(--accent);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.copy-icon:hover {
+  transform: translateY(-50%) scale(1.15);
+  color: white;
+}
+.copy-icon.copied {
+  transform: scale(1.2);
+  color: var(--accent);
+  transition: 0.2s ease;
+}
+
+/* Players List */
+.players-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  max-height: 200px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.player-card {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.1);
+  font-weight: 500;
+  color: white;
+}
+
+.player-card img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+}
+
+.player-card .host-label {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+/* ========================
+        GAME PANEL
+======================== */
+.game-container {
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius);
+  padding: 2rem;
+  width: 100%;
+  max-width: 450px;
+  text-align: center;
+  box-shadow: var(--shadow-glow);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.username {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-shadow: var(--shadow-glow);
+}
+
+.question-panel {
+  background: rgba(255,255,255,0.08);
+  padding: 20px;
+  border-radius: var(--radius);
+  position: relative;
+  font-size: 1.2rem;
+}
+
+.question-icon {
+  font-size: 2rem;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  color: var(--accent);
+  animation: pulseGlow 2s infinite;
+}
+
+@keyframes pulseGlow {
+  0%,100% { text-shadow: 0 0 5px var(--accent), 0 0 10px var(--accent2); }
+  50% { text-shadow: 0 0 20px var(--accent), 0 0 30px var(--accent2); }
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.category-select {
+  padding: 10px;
+  border-radius: var(--radius);
+  border: none;
+  background: rgba(255,255,255,0.1);
+  color: var(--text-light);
+  font-weight: bold;
+  outline: none;
+}
+
+.next-btn {
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  border: none;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: var(--transition);
+}
+
+.next-btn i {
+  margin-left: 10px;
+}
+
+.next-btn:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-glow);
+}
+
+/* ========================
+      TOASTS
+======================== */
+#toastContainer {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 2000;
+}
+
+.toast {
+  background: var(--accent);
+  color: black;
+  padding: 10px 15px;
+  border-radius: var(--radius);
+  font-weight: bold;
+  box-shadow: var(--shadow-glow);
+  animation: slideIn 0.5s ease;
+}
+
+.toast-success { background: var(--accent2); }
+
+@keyframes slideIn {
+  0% { transform: translateX(100%); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+/* ========================
+      RESPONSIVE
+======================== */
+@media screen and (max-width: 600px) {
+  .game-container, .modal {
+    width: 90%;
+    padding: 1.5rem;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 0.8rem;
+  }
+
+  .dashboard-header .animated-text {
+    font-size: 1rem;
+  }
+
+  .question-panel {
+    font-size: 1rem;
+  }
+}
+
+</style>
+
+<!-- ===== DASHBOARD ===== -->
+<div class="dashboard-container">
+
+  <!-- Header / Welcome -->
+  <header class="dashboard-header">
+    <img id="profilePic" src="default-avatar.png" alt="Avatar" class="avatar">
+    <h1 id="usernameDisplay">Welcome, User!</h1>
+    <p class="animated-text">Choose your game mode and start playing!</p>
+  </header>
+
+  <!-- Game Mode Selection -->
+  <section class="mode-selection">
+    <button id="singlePlayerBtn" class="btn btn-primary">
+      <i class="fas fa-user"></i> Single Player
+    </button>
+    <button id="multiPlayerBtn" class="btn btn-secondary">
+      <i class="fas fa-users"></i> Multiplayer
+    </button>
+  </section>
+
+  <!-- Multiplayer Modal -->
+<!-- Multiplayer Modal Overlay -->
+<div id="multiOverlay" class="modal-overlay hidden"></div>
+
+<!-- Multiplayer Modal -->
+<div id="multiModal" class="modal hidden">
+
+  <!-- Close Button -->
+  <button id="closeMultiModal" class="close-btn">
+    <i class="fas fa-times"></i>
+  </button>
+
+  <h2 class="modal-title">
+    <i class="fas fa-gamepad"></i> Multiplayer Game
+  </h2>
+
+  <p class="modal-sub">Share this link with friends:</p>
+
+  <!-- Link Wrapper -->
+<!-- Link Wrapper -->
+<div class="input-wrapper">
+  <input type="text" id="gameLink" readonly>
+  <i id="copyLinkIcon" class="fas fa-copy copy-icon"></i>
+</div>
+
+<!-- Normal Copy Button -->
+<button id="copyLinkBtn" class="btn btn-primary copy-btn">
+  <i class="fas fa-copy"></i> Copy Link
+</button>
+
+
+  <h3 class="modal-sub">Players in Lobby:</h3>
+
+  <div id="playersList" class="players-list"></div>
+
+  <button id="startGameBtn" class="btn btn-start hidden">
+    <i class="fas fa-play"></i> Start Game
+  </button>
+</div>
+
+<!-- ===== GAME VIEW ===== -->
+<div class="game-container hidden" id="gameContainer">
+
+  <!-- User Profile Header -->
+  <div class="profile-header">
+    <img id="gameAvatar" src="default-avatar.png" alt="Avatar" class="avatar">
+    <span id="gameUsername" class="username">Username</span>
+  </div>
+
+  <!-- Game Info -->
+  <div class="game-info">
+    <span id="currentPlayerDisplay">Player's turn</span>
+    <span class="round-info">Round: <span id="roundNumber">1</span> / 20</span>
+  </div>
+
+  <!-- Question Panel -->
+  <div class="question-panel">
+   <i id="questionIcon" class="fas fa-question-circle question-icon"></i>
+
+    <div id="questionDisplay" class="question-text">Your truth/dare will appear here</div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <select id="categorySelect" class="category-select">
+      <option value="normal">Normal</option>
+      <option value="mature">Mature</option>
+      <option value="naughty">Naughty</option>
+    </select>
+    <button id="nextBtn" class="next-btn">
+      Next <i class="fas fa-arrow-right"></i>
+    </button>
+  </div>
+</div>
+
+<!-- ===== TOASTS ===== -->
+<div id="toastContainer"></div>
+
+<!-- ===== FONT AWESOME ICONS ===== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js" crossorigin="anonymous"></script>
+
+  
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
+
+// ---------------------- Supabase Setup ----------------------
+const supabase = createClient(
+  "https://xfxncdyyleyzteepdyuc.supabase.co",
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhmeG5jZHl5bGV5enRlZXBkeXVjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjMyNTM1ODcsImV4cCI6MjA3ODgyOTU4N30.iaG_k6VkhPl294jhRE6RCcbfvlPQpWVf0wcrod_6MmA"
+);
+
+// ---------------------- Global Variables ----------------------
+let currentUser = null;
+let displayedQuestions = [];
+let totalRounds = 20;
+let currentRound = 0;
+
+// ---------------------- Toast Utility ----------------------
+function showToast(message, duration = 3000) {
+  const container = document.getElementById('toastContainer');
+  if (!container) return;
+  const toast = document.createElement('div');
+  toast.textContent = message;
+  toast.style.cssText = `
+    background: rgba(255,255,255,0.1);
+    padding: 10px 20px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    text-align: center;
+    color: white;
+    animation: fadeInOut ${duration}ms forwards;
+  `;
+  container.appendChild(toast);
+  setTimeout(() => container.removeChild(toast), duration);
+}
+
+// ---------------------- User Profile ----------------------
+async function loadUserProfile() {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) {
+    window.location.href = 'index.html';
+    return;
+  }
+
+  const { data: profile, error } = await supabase
+    .from('profiles')
+    .select('username, image')
+    .eq('id', user.id)
+    .single();
+
+  if (error || !profile) {
+    console.error('Profile fetch error:', error);
+    return;
+  }
+
+  currentUser = { id: user.id, ...profile };
+
+  const usernameEl = document.getElementById('usernameDisplay');
+  const avatarEl = document.getElementById('profilePic');
+
+  if (usernameEl) usernameEl.textContent = profile.username;
+  if (avatarEl) avatarEl.src = profile.image || 'default-avatar.png';
+}
+
+// ---------------------- Multiplayer Game ----------------------
+async function createGame() {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return;
+
+  // Create game
+  const { data: game, error } = await supabase
+    .from('games')
+    .insert([{ host_id: user.id, status: 'waiting' }])
+    .select()
+    .single();
+
+  if (error || !game) {
+    console.error('Game creation error:', error);
+    return;
+  }
+
+  // Add host to game_players
+  await supabase.from('game_players').insert([
+    { game_id: game.id, user_id: user.id, username: user.user_metadata.preferred_username }
+  ]);
+
+  openMultiplayerModal(game.id, true);
+}
+
+// ---------------------- Join Game from Link ----------------------
+async function joinGameFromLink(gameId) {
+  if (!gameId) return null;
+
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return null;
+
+  const { data: game, error } = await supabase
+    .from('games')
+    .select('*')
+    .eq('id', gameId)
+    .single();
+
+  if (error || !game) {
+    showToast("Invalid game link!");
+    window.location.href = 'dashboard.html';
+    return null;
+  }
+
+  // Add player if not already in game
+  const { data: existingPlayer } = await supabase
+    .from('game_players')
+    .select('*')
+    .eq('game_id', gameId)
+    .eq('user_id', user.id)
+    .single();
+
+  if (!existingPlayer) {
+    await supabase.from('game_players').insert([
+      { game_id: game.id, user_id: user.id, username: user.user_metadata.preferred_username }
+    ]);
+  }
+
+  openMultiplayerModal(gameId, false);
+
+  // Subscribe to lobby updates
+  subscribeToPlayers(gameId);
+
+  showToast("Joined multiplayer game!");
+  return game;
+}
+
+// ---------------------- Open Multiplayer Modal ----------------------
+async function openMultiplayerModal(gameId, isHost) {
+  const multiModal = document.getElementById('multiModal');
+  const multiOverlay = document.getElementById('multiOverlay');
+  if (!multiModal || !multiOverlay) return;
+
+  multiModal.classList.remove('hidden');
+  multiOverlay.classList.remove('hidden');
+
+  // Show start button only for host
+  const startGameBtn = document.getElementById('startGameBtn');
+  if (startGameBtn) {
+    if (isHost) startGameBtn.classList.remove('hidden');
+    else startGameBtn.classList.add('hidden');
+  }
+
+  // Set game link
+  const gameLinkInput = document.getElementById('gameLink');
+  if (gameLinkInput) gameLinkInput.value = `${window.location.origin}/game.html?gameId=${gameId}`;
+
+  // Load players in lobby
+  await loadPlayers(gameId);
+}
+
+// ---------------------- Close Modal ----------------------
+document.getElementById('closeMultiModal')?.addEventListener('click', () => {
+  document.getElementById('multiModal')?.classList.add('hidden');
+  document.getElementById('multiOverlay')?.classList.add('hidden');
+});
+
+// ---------------------- Load Players ----------------------
+async function loadPlayers(gameId) {
+  if (!gameId) return;
+
+  // 1️⃣ Fetch players without joining profiles
+  const { data: players, error: playersError } = await supabase
+    .from('game_players')
+    .select('user_id, username')
+    .eq('game_id', gameId);
+
+  if (playersError) {
+    console.error("Error fetching players:", playersError);
+    return;
+  }
+
+  // 2️⃣ Fetch the game to get host
+  const { data: game, error: gameError } = await supabase
+    .from('games')
+    .select('*')
+    .eq('id', gameId)
+    .single();
+
+  if (gameError) {
+    console.error("Error fetching game:", gameError);
+    return;
+  }
+
+  const hostId = game?.host_id;
+
+  // 3️⃣ Clear the list first
+  const list = document.getElementById('playersList');
+  if (!list) return;
+  list.innerHTML = '';
+
+  // 4️⃣ For each player, fetch profile separately (optional)
+  for (const p of players) {
+    let imageUrl = 'default-avatar.png';
+    try {
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('username,image')
+        .eq('id', p.user_id)
+        .single();
+
+      if (profile?.image) imageUrl = profile.image;
+    } catch (err) {
+      console.log("No profile image for user", p.user_id);
+    }
+
+    const div = document.createElement('div');
+    div.classList.add('player-card');
+    div.innerHTML = `
+      <img src="${imageUrl}" alt="avatar">
+      <span>${p.username}</span>
+      ${p.user_id === hostId ? `<span class="host-label">HOST</span>` : ''}
+    `;
+    list.appendChild(div);
+  }
+}
+
+
+// ---------------------- Realtime Subscription ----------------------
+async function subscribeToPlayers(gameId) {
+  supabase
+    .channel(`public:game_players:gameId=eq.${gameId}`)
+    .on(
+      'postgres_changes',
+      { event: 'INSERT', schema: 'public', table: 'game_players', filter: `game_id=eq.${gameId}` },
+      payload => addPlayerToList(payload.new, payload.new.user_id)
+    )
+    .subscribe();
+}
+
+// ---------------------- Add Player to Lobby ----------------------
+function addPlayerToList(player, hostId) {
+  const playersList = document.getElementById('playersList');
+  if (!playersList) return;
+
+  // Avoid duplicate
+  if ([...playersList.children].some(c => c.dataset.userid === player.user_id)) return;
+
+  const div = document.createElement('div');
+  div.classList.add('player-card');
+  div.dataset.userid = player.user_id;
+
+  div.innerHTML = `
+    <img src="${player.profiles?.image || 'default-avatar.png'}" alt="avatar">
+    <span>${player.username}</span>
+    ${player.user_id === hostId ? `<span class="host-label">HOST</span>` : ''}
+  `;
+  playersList.appendChild(div);
+}
+
+// ---------------------- Copy Link ----------------------
+document.getElementById('copyLinkIcon')?.addEventListener('click', async () => {
+  const linkInput = document.getElementById('gameLink');
+  if (!linkInput) return;
+
+  const text = linkInput.value;
+
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast("Game link copied!");
+  } catch (err) {
+    linkInput.select();
+    linkInput.setSelectionRange(0, 99999);
+    document.execCommand("copy");
+    showToast("Game link copied!");
+  }
+
+  const copyIcon = document.getElementById('copyLinkIcon');
+  copyIcon.classList.add("copied");
+  setTimeout(() => copyIcon.classList.remove("copied"), 300);
+});
+
+// ---------------------- Single Player ----------------------
+function startSinglePlayerGame() {
+  const gameContainer = document.querySelector('.game-container');
+  const dashboardContainer = document.querySelector('.dashboard-container');
+
+  if (dashboardContainer) dashboardContainer.style.display = 'none';
+  if (gameContainer) gameContainer.style.display = 'block';
+
+  loadQuestions();
+  const turnEl = document.getElementById('currentPlayerDisplay');
+  if (turnEl) turnEl.textContent = `${currentUser.username}'s turn`;
+
+  showToast("Welcome to Single Player mode!", 4000);
+}
+
+function loadQuestions() {
+  displayedQuestions = [];
+  currentRound = 0;
+  nextTurn();
+}
+
+// ---------------------- Next Turn ----------------------
+function getRandomQuestion(type, category) {
+  const available = questions[type][category].filter(q => !displayedQuestions.includes(q));
+  if (available.length === 0) return null;
+  const q = available[Math.floor(Math.random() * available.length)];
+  displayedQuestions.push(q);
+  return q;
+}
+
+function nextTurn(category = 'normal') {
+  if (currentRound >= totalRounds) return endGame();
+
+  currentRound++;
+  const roundEl = document.getElementById('roundNumber');
+  if (roundEl) roundEl.textContent = currentRound;
+
+  const type = currentRound % 2 === 0 ? 'dare' : 'truth';
+  if (!['normal','mature','naughty'].includes(category)) category = 'normal';
+
+  const question = getRandomQuestion(type, category);
+  if (!question) return showToast("No more questions in this category!");
+
+  const qDisplay = document.getElementById('questionDisplay');
+  if (qDisplay) qDisplay.textContent = `${type.toUpperCase()}: ${question}`;
+
+  const icon = document.getElementById('questionIcon');
+  if (icon) {
+    if (type === 'truth') {
+      icon.className = "fas fa-comment question-icon";
+      icon.style.color = "#4deeea";
+    } else {
+      icon.className = "fas fa-bolt question-icon";
+      icon.style.color = "#ff6fd8";
+    }
+  }
+}
+
+// ---------------------- End Game ----------------------
+async function endGame() {
+  showToast("🎉 Game Over! You completed all tasks.", 5000);
+
+  if (typeof confetti === 'function') confetti();
+
+  await supabase
+    .from('profiles')
+    .update({ coins: supabase.raw('coins + 50') })
+    .eq('id', currentUser.id);
+
+  showToast("50 coins added to your profile!", 3000);
+}
+
+// ---------------------- Mode Selection Buttons ----------------------
+document.getElementById('singlePlayerBtn')?.addEventListener('click', () => {
+  sessionStorage.setItem('mode', 'single');
+  startSinglePlayerGame();
+});
+
+document.getElementById('multiPlayerBtn')?.addEventListener('click', async () => {
+  sessionStorage.setItem('mode', 'multi');
+
+  // Show the modal
+  if (multiModal) multiModal.classList.remove('hidden');
+
+  // Create the game
+  await createGame();
+});
+
+
+// ---------------------- Multiplayer Modal Enhancements ----------------------
+const multiModal = document.getElementById('multiModal');
+const multiOverlay = document.getElementById('multiOverlay');
+const closeMultiModal = document.getElementById('closeMultiModal');
+
+const copyLinkIcon = document.getElementById('copyLinkIcon');
+const startGameBtn = document.getElementById('startGameBtn');
+const multiPlayerBtn = document.getElementById('multiPlayerBtn');
+
+// Show modal
+multiPlayerBtn?.addEventListener('click', () => {
+  multiModal.classList.remove('hidden');
+  multiOverlay.classList.remove('hidden');
+});
+
+// Close modal
+closeMultiModal?.addEventListener('click', () => {
+  multiModal.classList.add('hidden');
+  multiOverlay.classList.add('hidden');
+});
+
+// Close when clicking outside
+multiOverlay?.addEventListener('click', () => {
+  multiModal.classList.add('hidden');
+  multiOverlay.classList.add('hidden');
+});
+
+// ---------------------- Clipboard Copy (WORKING ON ALL DEVICES) ----------------------
+async function copyGameLink() {
+  const linkInput = document.getElementById('gameLink');
+  if (!linkInput) return;
+
+  const text = linkInput.value;
+
+  // iPhone fix — disable readonly so selection works
+  const wasReadonly = linkInput.hasAttribute('readonly');
+  if (wasReadonly) linkInput.removeAttribute('readonly');
+
+  try {
+    // Select text manually
+    linkInput.focus();
+    linkInput.select();
+    linkInput.setSelectionRange(0, text.length);
+
+    // Try modern clipboard API
+    await navigator.clipboard.writeText(text);
+    showToast("Game link copied!");
+  } catch (err) {
+    // Fallback for iOS Safari
+    document.execCommand("copy");
+    showToast("Game link copied!");
+  }
+
+  // Restore readonly
+  if (wasReadonly) linkInput.setAttribute('readonly', true);
+}
+
+// Copy icon
+copyLinkIcon?.addEventListener('click', async () => {
+  await copyGameLink();
+
+  // Small animation
+  copyLinkIcon.classList.add("copied");
+  setTimeout(() => copyLinkIcon.classList.remove("copied"), 300);
+  showToast('Game link Copied')
+});
+
+// Normal Copy button
+document.getElementById("copyLinkBtn")?.addEventListener("click", async () => {
+  await copyGameLink();
+});
+
+
+// ---------------------- Start Game ----------------------
+startGameBtn?.addEventListener('click', () => {
+  showToast("Game started! All players are ready.");
+
+  multiModal.classList.add('hidden');
+  multiOverlay.classList.add('hidden');
+
+  const dashboard = document.querySelector('.dashboard-container');
+  const gameContainer = document.querySelector('.game-container');
+
+  if (dashboard) dashboard.style.display = 'none';
+  if (gameContainer) gameContainer.style.display = 'block';
+});
+
+
+
+// ---------------------- Page Load ----------------------
+window.onload = async () => {
+  await loadUserProfile();
+
+  // Hide game container initially
+  const gameContainer = document.querySelector('.game-container');
+  if (gameContainer) gameContainer.style.display = 'none';
+
+  const mode = sessionStorage.getItem('mode');
+  if (mode === 'single') {
+    startSinglePlayerGame();
+  } else if (mode === 'multi') {
+    const urlParams = new URLSearchParams(window.location.search);
+    const gameId = urlParams.get('gameId');
+    const game = await joinGameFromLink(gameId);
+    if (gameId && game) {
+      await loadPlayers(gameId);
+      subscribeToPlayers(gameId);
+    }
+  }
+};
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
